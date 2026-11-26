@@ -276,12 +276,12 @@ Stock IC_HIGH advertises a 1920x900 display (234x110 mm), so the phone renders
 at that size and the map would be scaled twice. Edit 4 advertises the size
 the map is shown at: the cluster's central map area, 1088x480 px, the view
 area the full frame. The decoder then passes the picture through unscaled.
-Its physical size is 179x79 mm, 1.3 times the area's 138x61 mm of glass: the
+Its physical size is 414x183 mm, 3 times the area's 138x61 mm of glass: the
 phone sizes the map by the physical size it is told, so it draws it farther
 out, more of the map on the same pixels (a CarPlay app such as Yanosik has
-no zoom of its own for the cluster). A geometry at 138x61 mm, which releases
-before this one wrote, still reads as this tool's (`OUR_MM`), and an apply
-rewrites it.
+no zoom of its own for the cluster). A geometry at 179x79 mm (0.14.19) or
+138x61 mm, which releases before this one wrote, still reads as this tool's
+(`OUR_MM`), and an apply rewrites it.
 
 The IC_HIGH builder in `ICSafeAreaProvider` (`0x20ca30`) fills its object from
 four `movabs` immediates; only the 8 immediate bytes after each 2-byte opcode
@@ -289,7 +289,7 @@ change:
 
 | field | immediate at | stock | patched (default) |
 |---|---|---|---|
-| mm (→ `+0x10`) | `0x20ca32` | `ea000000 6e000000` (234x110) | `b3000000 4f000000` (179x79) |
+| mm (→ `+0x10`) | `0x20ca32` | `ea000000 6e000000` (234x110) | `9e010000 b7000000` (414x183) |
 | px (→ `+0x08`, `+0x18`) | `0x20ca54` | `80070000 84030000` (1920x900) | `40040000 e0010000` (1088x480) |
 | view x,y (u16) + safe width | `0x20ca66` | `00000000 64020000` | `00000000 f8010000` |
 | safe height + safe x,y (u16) | `0x20ca74` | `0e020000 0202c000` | `70010000 1e014800` |
@@ -318,7 +318,7 @@ branch. A caller of the constructor then reads the fields the edit writes
 through one-field getters: `+0x18` (pixel size), `+0x20`, `+0x22` (view x,
 y), `+0x24` (safe width and height), `+0x2c`, `+0x2e` (safe x, y).
 
-This tool's geometry has one of its physical sizes (179x79 mm, or 138x61 mm from an earlier release), the view area at (0,0)
+This tool's geometry has one of its physical sizes (414x183 mm, or 179x79 or 138x61 mm from an earlier release), the view area at (0,0)
 and a safe area inside the frame, so the safe area 0.10.6 wrote (476x306
 at (306, 72): `dc010000` and `32010000 32014800`) reads as patched and an
 apply rewrites it. A stock geometry has another physical size and a

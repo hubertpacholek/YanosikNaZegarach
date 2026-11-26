@@ -29,7 +29,7 @@
  *            areas, held as four `movabs` immediates in one builder function.
  *            The stock cluster display is larger than the part this tool
  *            shows, so the patch with `--panel high` rewrites the geometry to the
- *            displayed size (1088x480 px at 179x79 mm, 1.3 times the glass's
+ *            displayed size (1088x480 px at 414x183 mm, 3 times the glass's
  *            138x61 mm so the phone draws the map farther out; view area the
  *            full frame) and the phone renders its cluster map at that size. The
  *            safe area, where the phone keeps its guidance UI, is the part of
@@ -142,15 +142,16 @@ var SHIPPED = {
 };
 
 /* The geometry `--panel high` advertises: the cluster's 1088x480 central map
- * area, which the render's texture covers pixel for pixel, as 1.3 times its
+ * area, which the render's texture covers pixel for pixel, as 3 times its
  * 138x61 mm of glass. The phone sizes the map by the physical size it is
- * told, so it draws it 1.3 times farther out: more of the map on the same
+ * told, so it draws it 3 times farther out: more of the map on the same
  * pixels (CarPlay apps such as Yanosik have no zoom of their own for the
  * cluster). Every geometry this tool writes has one of OUR_MM's physical
- * sizes, which tell it from a build's stock geometry: this one, and the
- * glass's own, which releases before the zoom wrote. */
-var RES_DEFAULT = { w: 1088, h: 480, mmw: 179, mmh: 79 };
-var OUR_MM = [{ mmw: 179, mmh: 79 }, { mmw: 138, mmh: 61 }];
+ * sizes, which tell it from a build's stock geometry: this one, 1.3 times
+ * the glass (0.14.19) and the glass's own, which releases before the zoom
+ * wrote. */
+var RES_DEFAULT = { w: 1088, h: 480, mmw: 414, mmh: 183 };
+var OUR_MM = [{ mmw: 414, mmh: 183 }, { mmw: 179, mmh: 79 }, { mmw: 138, mmh: 61 }];
 /* The default safe area in the 1088x480 frame (PATCH.md "Safe area"): x
  * from BMW's own IC_MID safe area (which lies inside the map area), y from
  * below the native model badge. Other --res sizes scale it. The
