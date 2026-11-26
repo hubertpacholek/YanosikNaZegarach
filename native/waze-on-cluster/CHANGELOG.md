@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CarPlay's cluster map farther out: the patch tells the phone the map area is 179x79 mm, 1.3 times its glass, at the same 1088x480 pixels, so the phone draws more of the map (a CarPlay app such as Yanosik has no zoom of its own for the cluster). It takes effect at the next CarPlay start after the install. A carplay patched at 138x61 mm by an earlier release still reads as patched.
+
 ## 0.14.18
 
 On a car not coded for the CarPlay cluster map, a map patch that CarPlay's

@@ -29,8 +29,9 @@
  *            areas, held as four `movabs` immediates in one builder function.
  *            The stock cluster display is larger than the part this tool
  *            shows, so the patch with `--panel high` rewrites the geometry to the
- *            displayed size (1088x480 px at 138x61 mm, view area the full
- *            frame) and the phone renders its cluster map at that size. The
+ *            displayed size (1088x480 px at 179x79 mm, 1.3 times the glass's
+ *            138x61 mm so the phone draws the map farther out; view area the
+ *            full frame) and the phone renders its cluster map at that size. The
  *            safe area, where the phone keeps its guidance UI, is the part of
  *            the frame the gauges and native readouts leave visible (504x368
  *            at 286,72). `--res WxH` picks another pixel size at the same
@@ -141,10 +142,15 @@ var SHIPPED = {
 };
 
 /* The geometry `--panel high` advertises: the cluster's 1088x480 central map
- * area (138x61 mm of glass), which the render's texture covers pixel for
- * pixel. Every geometry this tool writes has this physical size, which tells
- * it from a build's stock geometry. */
-var RES_DEFAULT = { w: 1088, h: 480, mmw: 138, mmh: 61 };
+ * area, which the render's texture covers pixel for pixel, as 1.3 times its
+ * 138x61 mm of glass. The phone sizes the map by the physical size it is
+ * told, so it draws it 1.3 times farther out: more of the map on the same
+ * pixels (CarPlay apps such as Yanosik have no zoom of their own for the
+ * cluster). Every geometry this tool writes has one of OUR_MM's physical
+ * sizes, which tell it from a build's stock geometry: this one, and the
+ * glass's own, which releases before the zoom wrote. */
+var RES_DEFAULT = { w: 1088, h: 480, mmw: 179, mmh: 79 };
+var OUR_MM = [{ mmw: 179, mmh: 79 }, { mmw: 138, mmh: 61 }];
 /* The default safe area in the 1088x480 frame (PATCH.md "Safe area"): x
  * from BMW's own IC_MID safe area (which lies inside the map area), y from
  * below the native model badge. Other --res sizes scale it. The
@@ -263,7 +269,7 @@ function resState(buf, r) {
     if (!r.ok) return { state: 'unknown', reason: r.reason };
     var g = readRes(buf, r);
     var inside = g.w > 0 && g.h > 0 && g.safew > 0 && g.safeh > 0 && g.safex + g.safew <= g.w && g.safey + g.safeh <= g.h;
-    var ours = g.mmw === RES_DEFAULT.mmw && g.mmh === RES_DEFAULT.mmh;
+    var ours = OUR_MM.some(function (m) { return g.mmw === m.mmw && g.mmh === m.mmh; });
     if (inside && !ours && g.mmw > 0 && g.mmh > 0) return { state: 'original', res: g };
     if (inside && ours && g.viewx === 0 && g.viewy === 0) return { state: 'patched', res: g };
     return { state: 'unknown', reason: 'resolution: geometry not recognised', res: g };
