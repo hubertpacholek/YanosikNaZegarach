@@ -29,9 +29,10 @@
  *            areas, held as four `movabs` immediates in one builder function.
  *            The stock cluster display is larger than the part this tool
  *            shows, so the patch with `--panel high` rewrites the geometry to the
- *            displayed size (1088x480 px at 414x183 mm, 3 times the glass's
- *            138x61 mm so the phone draws the map farther out; view area the
- *            full frame) and the phone renders its cluster map at that size. The
+ *            displayed area's shape at 1920x848 px (243x108 mm: the glass's
+ *            density), so the phone draws more of the map, farther out, and
+ *            the decoder scales it to the 1088x480 area; view area the full
+ *            frame. The
  *            safe area, where the phone keeps its guidance UI, is the part of
  *            the frame the gauges and native readouts leave visible (504x368
  *            at 286,72). `--res WxH` picks another pixel size at the same
@@ -141,17 +142,21 @@ var SHIPPED = {
     },
 };
 
-/* The geometry `--panel high` advertises: the cluster's 1088x480 central map
- * area, which the render's texture covers pixel for pixel, as 3 times its
- * 138x61 mm of glass. The phone sizes the map by the physical size it is
- * told, so it draws it 3 times farther out: more of the map on the same
- * pixels (CarPlay apps such as Yanosik have no zoom of their own for the
- * cluster). Every geometry this tool writes has one of OUR_MM's physical
- * sizes, which tell it from a build's stock geometry: this one, 1.3 times
- * the glass (0.14.19) and the glass's own, which releases before the zoom
- * wrote. */
-var RES_DEFAULT = { w: 1088, h: 480, mmw: 414, mmh: 183 };
-var OUR_MM = [{ mmw: 414, mmh: 183 }, { mmw: 179, mmh: 79 }, { mmw: 138, mmh: 61 }];
+/* The geometry `--panel high` advertises: the shape of the cluster's 1088x480
+ * central map area at 1920x848 pixels, 1.76 times as many each way, at the
+ * glass's own density (243x108 mm, as 138x61 mm for 1088x480). The phone
+ * draws its cluster map in as many points as it is given pixels, whatever the
+ * physical size (414x183 mm at 1088x480, 0.14.20, changed nothing on the car),
+ * so it draws more of the map: farther out (CarPlay apps such as Yanosik have
+ * no zoom of their own for the cluster). The render's decoder scales the
+ * picture to its 1088x480 texture on the GPU (waze-on-cluster.conf tex_size).
+ * Every geometry this tool writes has one of OUR_MM's physical sizes, which
+ * tell it from a build's stock geometry: this one, and those releases before
+ * it wrote (0.14.20, 0.14.19, and the glass's own). */
+var RES_DEFAULT = { w: 1920, h: 848, mmw: 243, mmh: 108 };
+var OUR_MM = [{ mmw: 243, mmh: 108 }, { mmw: 414, mmh: 183 }, { mmw: 179, mmh: 79 }, { mmw: 138, mmh: 61 }];
+/* The frame SAFE_DEFAULT is given in, which other sizes scale it from. */
+var SAFE_BASE = { w: 1088, h: 480 };
 /* The default safe area in the 1088x480 frame (PATCH.md "Safe area"): x
  * from BMW's own IC_MID safe area (which lies inside the map area), y from
  * below the native model badge. Other --res sizes scale it. The
@@ -462,7 +467,7 @@ function resFor(panel, res, safe) {
             die('--res ' + res + ' out of range: width 16..1920, height 16..1080, both even (H.264)');
     }
     /* The default safe area's edges, scaled from the default size. */
-    var d = SAFE_DEFAULT, dw = RES_DEFAULT.w, dh = RES_DEFAULT.h;
+    var d = SAFE_DEFAULT, dw = SAFE_BASE.w, dh = SAFE_BASE.h;
     var x0 = Math.round(d.x * w / dw), x1 = Math.round((d.x + d.w) * w / dw);
     var y0 = Math.round(d.y * h / dh), y1 = Math.round((d.y + d.h) * h / dh);
     var g = { w: w, h: h, mmw: RES_DEFAULT.mmw, mmh: RES_DEFAULT.mmh, safew: x1 - x0, safeh: y1 - y0, safex: x0, safey: y0 };

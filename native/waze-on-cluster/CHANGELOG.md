@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.14.21
+
+- CarPlay's cluster map farther out by pixels: the patch tells the phone the map area is 1920x848 px (its shape, 1.76 times as many pixels each way) at the glass's density, 243x108 mm, and the decoder scales the picture to the 1088x480 map on the GPU. The phone draws its map in as many points as it is given pixels: the physical size alone (0.14.19, 0.14.20) changed nothing on the car. The safe area is scaled from the 1088x480 one.
+
 ## 0.14.20
 
 - CarPlay's cluster map 3 times farther out: the patch tells the phone the map area is 414x183 mm, 3 times its glass (0.14.19: 1.3 times, not enough to see on Yanosik). A carplay patched at 179x79 or 138x61 mm by an earlier release still reads as patched.
