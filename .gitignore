@@ -6,3 +6,6 @@ native/*/build/
 *.tgz
 release/out/
 release/published/
+
+# the Store catalog of this fork: its packages are committed (store/README.md)
+!store/*.tgz
