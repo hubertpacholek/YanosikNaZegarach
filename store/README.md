@@ -1,9 +1,9 @@
 # Yanosik na zegarach
 
 Fork [robertnisipeanu/idrive-apps](https://github.com/robertnisipeanu/idrive-apps) z jedną zmianą w
-**waze-on-cluster** (0.14.20): mapa CarPlay na zegarach jest 3 razy bardziej oddalona. Łatka mówi iPhone'owi,
-że obszar mapy 1088x480 ma 414x183 mm zamiast 138x61 mm, więc telefon (np. Yanosik, który nie ma własnego
-przybliżenia dla zegarów) rysuje więcej mapy (`native/waze-on-cluster/patch/PATCH.md`, „Edit 4”).
+**waze-on-cluster** (0.14.21): mapa CarPlay na zegarach jest bardziej oddalona. Łatka mówi iPhone'owi,
+że obszar mapy ma 1920x848 pikseli zamiast 1088x480, więc telefon (np. Yanosik, który nie ma własnego
+przybliżenia dla zegarów) rysuje 1,76 raza więcej mapy w każdą stronę, a dekoder zmniejsza obraz do 1088x480 (`native/waze-on-cluster/patch/PATCH.md`, „Edit 4”).
 
 Ten folder to katalog dla Store z dwoma składnikami: **Maps on cluster** (bez zmian, 0.6.17) i **waze-on-cluster**.
 cluster-render zostaje ze źródła autora.
